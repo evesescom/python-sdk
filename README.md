@@ -99,6 +99,7 @@ invisible — connection details come back on the white-label host. Hits
 # Browse
 client.proxy.pricing()                         # residential GB ladder + static catalogue
 client.proxy.endpoints()                       # white-label subdomains + ports
+client.proxy.quotas()                          # prepaid balances per provider
 client.proxy.locations(type="residential")     # available targeting
 client.proxy.locations_detail("us")            # per-country state/city/ISP picker
 client.proxy.quote(type="residential", gb=5)   # estimate before buying
@@ -366,6 +367,18 @@ python -m pytest
 ```
 
 ## Changelog
+
+### 0.7.3
+
+Current version: **0.7.3**.
+
+- New: `proxy.quotas()` returns the remaining prepaid proxy balances.
+
+### 0.7.0 – 0.7.2
+
+Billing namespace; default base URL is `https://api.eveses.com`;
+`eveses.__version__` and the `User-Agent` follow the package version. See
+`CHANGELOG.md`.
 
 ### 0.6.0
 

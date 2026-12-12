@@ -64,6 +64,10 @@ class Proxy:
         """White-label connection endpoints: regional subdomains + HTTP/SOCKS5 ports."""
         return self._get("/api/v1/proxy/endpoints")
 
+    def quotas(self) -> Dict[str, Any]:
+        """Remaining prepaid proxy balances (per provider)."""
+        return self._get("/api/v1/proxy/quotas")
+
     def locations(self, type: str = "residential") -> Dict[str, Any]:
         """
         Available targeting for a proxy type: residential geo (countries/regions/

@@ -109,6 +109,12 @@ class ProxyTests(unittest.TestCase):
         self.assertEqual(len(result.orders), 1)
         self.assertEqual(result.orders[0].uuid, "px_1")
 
+    def test_quotas_hits_quotas_route(self) -> None:
+        client, session = self._client([_FakeResponse(200, {"iproyal": {"gb_left": 3}})])
+        self.assertEqual(client.proxy.quotas(), {"iproyal": {"gb_left": 3}})
+        self.assertEqual(session.calls[0][0], "GET")
+        self.assertEqual(session.calls[0][1], "https://x.test/api/v1/proxy/quotas")
+
     def test_extend_and_auto_renew_hit_order_routes(self) -> None:
         client, session = self._client([
             _FakeResponse(200, {"uuid": "px_1", "type": "isp", "status": "active", "price_cents": 300}),
