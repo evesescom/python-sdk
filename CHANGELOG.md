@@ -4,6 +4,17 @@ All notable changes to this SDK. Versions follow the API's own
 [changelog](https://eveses.com/changelog/api); the SDK version and the API
 version are deliberately not the same number.
 
+## 0.8.0
+
+### Added
+
+- `browser` module: cloud browser (`/api/v1/browser/*`): `rates()`, `start()`,
+  `list()`, `release()`, `set_proxy()`, `recording()`, `profiles()`,
+  `create_profile()`, `delete_profile()`. Connect Playwright, Puppeteer or any
+  CDP client to the session's `websocket_url`.
+- `serp` module: Search API (`/api/v1/serp/*`): `rates()`, `search()` for
+  search, news, images and places results.
+
 ## 0.7.3
 
 ### Added

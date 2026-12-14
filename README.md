@@ -3,7 +3,7 @@
 Official Python SDK for the [Eveses](https://eveses.com) developer API, built
 for the versioned `/api/v1` surface. Numbers (SMS activations/rentals + catalog),
 wallet, proxies, web-unblocker, temporary emails, free trials, captcha-solving,
-a provider-agnostic marketplace, a unified orders feed, aggregate pricing /
+cloud browsers, a search API, a provider-agnostic marketplace, a unified orders feed, aggregate pricing /
 quotas, the `me` principal, and webhook signature verification.
 
 ## Install
@@ -249,6 +249,50 @@ client.captcha.rates()           # per-solve retail rates by type
 client.captcha.usage(status="ready")   # cursor-paginated task history
 ```
 
+## Cloud browser
+
+A real Chrome in the cloud, billed per started minute (plus proxy traffic).
+Connect Playwright, Puppeteer or any CDP client to `websocket_url`. The browser
+itself runs in the cloud: only `pip install playwright` is needed for the client
+library, not `playwright install chromium`. Hits `/api/v1/browser/*`.
+
+```python
+from playwright.sync_api import sync_playwright
+
+session = client.browser.start(minutes=10, use_proxy=True, proxy_country="de", record=True)
+try:
+    with sync_playwright() as p:
+        b = p.chromium.connect_over_cdp(session["websocket_url"])
+        page = b.contexts[0].pages[0] if b.contexts and b.contexts[0].pages else b.new_page()
+        page.goto("https://example.com")
+        print(page.title())
+finally:
+    client.browser.release(session["id"])
+
+open("session.mp4", "wb").write(client.browser.recording(session["id"]))  # ready shortly after release
+
+client.browser.rates()
+client.browser.list()                                   # latest sessions
+client.browser.set_proxy(session["id"], country="fr")   # or rotate=True / off=True
+profile = client.browser.create_profile("shop account") # keeps logins between sessions
+client.browser.start(profile_id=profile["id"])
+client.browser.profiles()
+client.browser.delete_profile(profile["id"])
+```
+
+## Search API
+
+Live Google results as JSON, billed per request from the wallet. `type` is
+`search`, `news`, `images` or `places`. Hits `/api/v1/serp/*`.
+
+```python
+res = client.serp.search("best vpn for travel", country="us", lang="en", num=10)
+for r in res["results"]:
+    print(r["position"], r["title"], r["url"])
+
+client.serp.rates()   # per-request prices by type
+```
+
 ## Orders, pricing, quotas
 
 Cross-product read surfaces for dashboards.
@@ -368,9 +412,14 @@ python -m pytest
 
 ## Changelog
 
-### 0.7.3
+### 0.8.0
 
-Current version: **0.7.3**.
+Current version: **0.8.0**.
+
+- New: `client.browser` (cloud browser: sessions, proxy switch, recordings,
+  profiles) and `client.serp` (Search API).
+
+### 0.7.3
 
 - New: `proxy.quotas()` returns the remaining prepaid proxy balances.
 

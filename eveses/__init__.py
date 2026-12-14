@@ -15,6 +15,7 @@ Webhook verification:
     ok = Webhooks.verify(raw_body, signature_header, secret, timestamp=ts_header)
 """
 
+from .browser import Browser
 from .captcha import Captcha, CaptchaSolution
 from .client import Eveses
 from .emails import Emails
@@ -35,6 +36,7 @@ from .orders import Orders
 from .pricing import Pricing
 from .proxy import Proxy, ProxyList, ProxyOrder, ProxySubscription
 from .quotas import Quotas
+from .serp import Serp
 from .trial import Trial
 from .web_unblocker import WebUnblocker
 from .exceptions import (
@@ -50,11 +52,12 @@ from .billing import Billing, BillingProfile, Invoice, InvoiceLine
 from .wallet import Wallet, WalletBalance
 from .webhooks import Webhooks, verify_webhook
 
-__version__ = "0.7.3"
+__version__ = "0.8.0"
 
 __all__ = [
     "Eveses",
     "Numbers",
+    "Browser",
     "Captcha",
     "CaptchaSolution",
     "Emails",
@@ -68,6 +71,7 @@ __all__ = [
     "ProxyOrder",
     "ProxySubscription",
     "Quotas",
+    "Serp",
     "Trial",
     "Wallet",
     "WebUnblocker",

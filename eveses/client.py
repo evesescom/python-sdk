@@ -27,7 +27,7 @@ from .exceptions import (
 
 DEFAULT_BASE_URL = "https://api.eveses.com"
 DEFAULT_TIMEOUT_S = 30.0
-DEFAULT_USER_AGENT = "eveses-python/0.7.3"
+DEFAULT_USER_AGENT = "eveses-python/0.8.0"
 
 
 class Eveses:
@@ -60,6 +60,7 @@ class Eveses:
         self._default_headers = dict(default_headers or {})
 
         # Lazy import to avoid circular references at module-import time.
+        from .browser import Browser
         from .captcha import Captcha
         from .emails import Emails
         from .marketplace import Marketplace
@@ -69,6 +70,7 @@ class Eveses:
         from .pricing import Pricing
         from .proxy import Proxy
         from .quotas import Quotas
+        from .serp import Serp
         from .trial import Trial
         from .billing import Billing
         from .wallet import Wallet
@@ -78,6 +80,7 @@ class Eveses:
         self.numbers = Numbers(self)
         self.wallet = Wallet(self)
         self.billing = Billing(self)
+        self.browser = Browser(self)
         self.captcha = Captcha(self)
         self.emails = Emails(self)
         self.marketplace = Marketplace(self)
@@ -86,6 +89,7 @@ class Eveses:
         self.pricing = Pricing(self)
         self.proxy = Proxy(self)
         self.quotas = Quotas(self)
+        self.serp = Serp(self)
         self.trial = Trial(self)
         self.web_unblocker = WebUnblocker(self)
         # Static-like helper. Also importable as `from eveses import Webhooks`.
