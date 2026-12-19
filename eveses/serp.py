@@ -49,3 +49,25 @@ class Serp:
         body.update({k: v for k, v in opts.items() if v is not None})
         res = self._client.request("POST", "/api/v1/serp/search", json_body=body)
         return res if isinstance(res, dict) else {}
+
+    def usage(
+        self,
+        *,
+        type: Optional[str] = None,
+        cursor: Optional[str] = None,
+        limit: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        """
+        Billed searches, newest first (``data``), with request counts and spend
+        for today and the last 30 days (``summary``). Page with
+        ``meta["next_cursor"]``. The query text is not stored, so it is not listed.
+        """
+        params: Dict[str, Any] = {}
+        if type is not None:
+            params["type"] = type
+        if cursor is not None:
+            params["cursor"] = cursor
+        if limit is not None:
+            params["limit"] = limit
+        res = self._client.request("GET", "/api/v1/serp/usage", params=params or None)
+        return res if isinstance(res, dict) else {}

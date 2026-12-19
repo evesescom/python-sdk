@@ -291,6 +291,7 @@ for r in res["results"]:
     print(r["position"], r["title"], r["url"])
 
 client.serp.rates()   # per-request prices by type
+client.serp.usage(limit=50)   # billed searches + today / 30-day totals
 ```
 
 ## Orders, pricing, quotas
@@ -412,9 +413,14 @@ python -m pytest
 
 ## Changelog
 
-### 0.8.0
+### 0.9.0
 
-Current version: **0.8.0**.
+Current version: **0.9.0**.
+
+- New: `client.serp.usage()` — billed searches, newest first, with request counts and
+  spend for today and the last 30 days.
+
+### 0.8.0
 
 - New: `client.browser` (cloud browser: sessions, proxy switch, recordings,
   profiles) and `client.serp` (Search API).
