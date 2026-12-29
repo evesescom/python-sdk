@@ -413,9 +413,13 @@ python -m pytest
 
 ## Changelog
 
-### 0.9.0
+### 0.9.1
 
-Current version: **0.9.0**.
+Current version: **0.9.1**.
+
+- Fixed: `client.numbers.batch()` sends the fields the API expects.
+
+### 0.9.0
 
 - New: `client.serp.usage()` — billed searches, newest first, with request counts and
   spend for today and the last 30 days.
