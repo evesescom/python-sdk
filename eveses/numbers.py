@@ -104,6 +104,14 @@ class CatalogPricingResponse:
     service: Optional[str] = None
 
 
+# The batch endpoint names its fields in camelCase.
+_BATCH_FIELDS = {
+    "duration_minutes": "durationMinutes",
+    "max_price_cents": "maxPriceCents",
+    "idempotency_key": "idempotencyKey",
+}
+
+
 class Numbers:
     """Wrapper around ``/api/v1/numbers/*`` (orders + catalog)."""
 
@@ -148,14 +156,18 @@ class Numbers:
         *,
         idempotency_key: Optional[str] = None,
     ) -> Any:
-        """Create several orders in one call. ``orders`` is a list of order specs."""
+        """Create several orders in one call. Each one takes the fields of ``create()``.
+
+        Returns the raw payload: ``results`` in the order sent, each with
+        ``ok``, and a ``summary``.
+        """
         headers: Dict[str, str] = {}
         if idempotency_key:
             headers["Idempotency-Key"] = idempotency_key
         return self._client.request(
             "POST",
             "/api/v1/numbers/orders/batch",
-            json_body={"orders": orders},
+            json_body={"items": [{_BATCH_FIELDS.get(k, k): v for k, v in o.items()} for o in orders]},
             headers=headers or None,
         )
 

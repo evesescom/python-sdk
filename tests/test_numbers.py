@@ -69,16 +69,16 @@ class NumbersOrdersTests(unittest.TestCase):
         self.assertEqual(urls[2], "https://x.test/api/v1/numbers/orders/X/retry")
         self.assertEqual(urls[3], "https://x.test/api/v1/numbers/orders/X/auto-renew")
 
-    def test_batch_posts_orders_list(self) -> None:
-        session = _FakeSession([_FakeResponse(200, {"data": []})])
+    def test_batch_posts_items(self) -> None:
+        session = _FakeSession([_FakeResponse(200, {"results": [], "summary": {}})])
         client = Eveses(api_key="k", base_url="https://x.test", session=session)
-        client.numbers.batch([{"country": "ua", "service": "telegram"}])
+        client.numbers.batch([{"country": "ua", "service": "telegram", "max_price_cents": 50}])
         method, url, kwargs = session.calls[0]
         self.assertEqual(method, "POST")
         self.assertEqual(url, "https://x.test/api/v1/numbers/orders/batch")
         self.assertEqual(
             json.loads(kwargs["data"]),
-            {"orders": [{"country": "ua", "service": "telegram"}]},
+            {"items": [{"country": "ua", "service": "telegram", "maxPriceCents": 50}]},
         )
 
 
